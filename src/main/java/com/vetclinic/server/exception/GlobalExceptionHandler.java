@@ -18,6 +18,16 @@ public class GlobalExceptionHandler {
         String message
     ) {}
 
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(org.springframework.web.bind.MethodArgumentNotValidException ex) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+        .findFirst()
+        .map(err -> err.getField() + ": " + err.getDefaultMessage())
+        .orElse("Ошибка проверки входных данных");
+        log.warn("Ошибка валидации запроса: {}", message);
+        return buildResponse(HttpStatus.BAD_REQUEST, message);
+}
+    
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex) {
         log.warn("Ресурс не найден: {}", ex.getMessage());

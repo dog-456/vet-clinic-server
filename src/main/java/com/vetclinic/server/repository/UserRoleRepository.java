@@ -6,6 +6,12 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRoleRepository extends JpaRepository<UserRole, Integer> {
+
     Optional<UserRole> findByEmail(String email);
+
     List<UserRole> findByUserId(Integer userId);
+
+    Optional<UserRole> findByUserIdAndRole_Name(Integer userId, String roleName);
+
+    boolean existsByUserIdAndRole_Name(Integer userId, String roleName);
 }
