@@ -324,32 +324,3 @@ CREATE TABLE Payment (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Роли и специализация
-INSERT INTO Role (name) VALUES ('ADMIN'), ('DOCTOR'), ('CLIENT');
-INSERT INTO Specialization (name) VALUES ('Терапевт');
-
--- Пользователи (админ, врач, клиент)
-INSERT INTO User (specializationId, phone, firstName, lastName, middleName, address)
-VALUES
-    (NULL, '+375(29)100-00-01', 'Анна', 'Смирнова', 'Олеговна', 'г. Минск, ул. Ленина, 10'),
-    (1,    '+375(29)200-00-02', 'Иван', 'Петров',   'Сергеевич', 'г. Минск, пр. Независимости, 25'),
-    (NULL, '+375(29)300-00-03', 'Мария', 'Козлова', 'Андреевна', 'г. Минск, ул. Сурганова, 5');
-
--- Привязка ролей
-INSERT INTO UserRole (userId, roleId, email, passwordHash, isActive)
-VALUES
-    (1, 1, 'admin@vetclinic.local',  '$2a$10$examplehashadmin000000000000000000000000000000000000000', TRUE),
-    (2, 2, 'doctor@vetclinic.local', '$2a$10$examplehashdoctor00000000000000000000000000000000000000', TRUE),
-    (3, 3, NULL, NULL, TRUE);
-
--- Питомец клиента (id клиента = 3)
-INSERT INTO Pet (ownerId, name, animalType, breed, color, birthDate, chipNumber, gender, status)
-VALUES
-    (3, 'Барсик', 'CAT', 'Британская короткошёрстная', 'Серый', '2022-05-15', 'CHIP-0001', 'MALE', 'ACTIVE');
-
--- Услуга и препарат
-INSERT INTO Service (name, price)
-VALUES ('Первичный осмотр', 45.00);
-
-INSERT INTO Medication (name, description, price, stockQuantity, isVaccine, revaccinationDays)
-VALUES ('Вакцина Нобивак', 'Комплексная вакцина', 30.00, 15, TRUE, 365);
